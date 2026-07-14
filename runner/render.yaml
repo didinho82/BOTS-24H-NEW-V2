@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bots-24h-runner
+    runtime: docker
+    rootDir: runner
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+    disk:
+      name: bots-data
+      mountPath: /data
+      sizeGB: 1
